@@ -153,10 +153,10 @@ def products_page():
         lead_time = c5.number_input("Supplier lead time (days)", 1, 60, 7)
         st.write("Past sales (units per day)")
         w = st.columns(4)
-        s1 = w[0].number_input("Last week", 0.0, 100000.0, 10.0)
-        s2 = w[1].number_input("2 weeks ago", 0.0, 100000.0, 12.0)
-        s3 = w[2].number_input("3 weeks ago", 0.0, 100000.0, 8.0)
-        s4 = w[3].number_input("4 weeks ago", 0.0, 100000.0, 11.0)
+        s1 = w[0].number_input("Last week", 0, 100000, 10, step=1)
+        s2 = w[1].number_input("2 weeks ago", 0, 100000, 12, step=1)
+        s3 = w[2].number_input("3 weeks ago", 0, 100000, 8, step=1)
+        s4 = w[3].number_input("4 weeks ago", 0, 100000, 11, step=1)
         add = st.form_submit_button("Add product", use_container_width=True)
 
     if add:
@@ -192,19 +192,19 @@ def predict_page():
         pick = st.selectbox("Load a saved product (optional)", [0] + list(names),
                             format_func=lambda i: "Enter manually" if i == 0 else names[i])
     row = next((r for r in saved if r[0] == pick), None)
-    d = dict(price=2.0, stock=100, lead=7, s1=10.0, s2=12.0, s3=8.0, s4=11.0)
+    d = dict(price=2.0, stock=100, lead=7, s1=10, s2=12, s3=8, s4=11)
     if row:
         d = dict(price=float(row[3]), stock=int(row[4]), lead=int(row[5]),
-                 s1=float(row[6]), s2=float(row[7]), s3=float(row[8]), s4=float(row[9]))
+                 s1=int(round(row[6])), s2=int(round(row[7])), s3=int(round(row[8])), s4=int(round(row[9])))
 
     with st.form("predict"):
         st.subheader("Past sales (units per day)")
         c1, c2 = st.columns(2)
-        s1 = c1.number_input("Last week", 0.0, 100000.0, d["s1"], key=f"s1_{pick}")
-        s2 = c2.number_input("2 weeks ago", 0.0, 100000.0, d["s2"], key=f"s2_{pick}")
+        s1 = c1.number_input("Last week", 0, 100000, d["s1"], step=1, key=f"s1_{pick}")
+        s2 = c2.number_input("2 weeks ago", 0, 100000, d["s2"], step=1, key=f"s2_{pick}")
         c3, c4 = st.columns(2)
-        s3 = c3.number_input("3 weeks ago", 0.0, 100000.0, d["s3"], key=f"s3_{pick}")
-        s4 = c4.number_input("4 weeks ago", 0.0, 100000.0, d["s4"], key=f"s4_{pick}")
+        s3 = c3.number_input("3 weeks ago", 0, 100000, d["s3"], step=1, key=f"s3_{pick}")
+        s4 = c4.number_input("4 weeks ago", 0, 100000, d["s4"], step=1, key=f"s4_{pick}")
 
         st.subheader("Product and warehouse")
         price = st.number_input("Unit price", 0.1, 1000.0, d["price"], key=f"price_{pick}")
@@ -276,7 +276,7 @@ if st.session_state.user:
     with st.sidebar:
         st.header("Account")
         st.write(f"Signed in as {st.session_state.user}")
-        page = st.radio("Page", ["Dashboard", "Demand Prediction", "My Products"])
+        page = st.radio("Page", ["My Products", "Demand Prediction", "Dashboard"])
         if st.button("Log out", use_container_width=True):
             st.session_state.user = None
             st.rerun()
