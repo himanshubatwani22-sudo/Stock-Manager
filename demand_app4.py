@@ -10,6 +10,56 @@ from features import make_features
 
 st.set_page_config(page_title="Warehouse Demand Predictor", page_icon="📦", layout="centered")
 
+# ---------------------------- look and feel (background colours and cards)
+st.markdown(
+    """
+    <style>
+    /* page background */
+    .stApp { background: linear-gradient(160deg, #eaf0ff 0%, #f6f9ff 45%, #eefaf5 100%); }
+    [data-testid="stHeader"] { background: transparent; }
+
+    /* sidebar */
+    [data-testid="stSidebar"] { background: linear-gradient(180deg, #0f2744 0%, #1b3b66 100%); }
+    [data-testid="stSidebar"] * { color: #f1f5f9 !important; }
+    [data-testid="stSidebar"] .stButton > button { background: #ffffff1a; border: 1px solid #ffffff55; }
+    [data-testid="stSidebar"] .stButton > button:hover { background: #ffffff33; }
+
+    /* main text */
+    .stApp h1, .stApp h2, .stApp h3 { color: #0f2744; }
+    .stApp p, .stApp label, .stApp span, .stApp li { color: #1e293b; }
+
+    /* forms and tables look like white cards */
+    [data-testid="stForm"] {
+        background: #ffffff; border: 1px solid #dbe4f3; border-radius: 14px;
+        padding: 1.2rem 1.2rem 0.8rem 1.2rem; box-shadow: 0 4px 14px rgba(15, 39, 68, 0.08);
+    }
+    [data-testid="stDataFrame"] { background: #ffffff; border-radius: 12px; box-shadow: 0 2px 10px rgba(15, 39, 68, 0.08); }
+    [data-testid="stMetric"] {
+        background: #ffffff; border: 1px solid #dbe4f3; border-radius: 12px;
+        padding: 0.8rem 1rem; box-shadow: 0 2px 10px rgba(15, 39, 68, 0.08);
+    }
+
+    /* input boxes */
+    .stApp input, .stApp [data-baseweb="input"] > div, .stApp [data-baseweb="select"] > div {
+        background-color: #f4f7fd !important; color: #0f172a !important;
+    }
+
+    /* buttons */
+    .stApp [data-testid="stFormSubmitButton"] button, .stApp .stButton > button {
+        background: #2563eb; color: #ffffff; border: none; border-radius: 10px; font-weight: 600;
+    }
+    .stApp [data-testid="stFormSubmitButton"] button:hover, .stApp .stButton > button:hover { background: #1d4ed8; color: #ffffff; }
+    .stApp [data-testid="stFormSubmitButton"] button p, .stApp .stButton > button p { color: #ffffff; }
+
+    /* tabs */
+    .stApp [data-baseweb="tab-list"] { gap: 8px; }
+    .stApp [aria-selected="true"] { color: #2563eb !important; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
 # ---------------------------- database (users + products)
 DB_PATH = "users.db"
 
